@@ -70,12 +70,14 @@ func change_page(direction: int):
 func remove_page():
 	stored_dialogue.remove(dialogue_page)
 	change_page(0)
+	change_property(stored_dialogue)
 	
 	remove_button.disabled = (stored_dialogue.size() <= 1)
 
 func add_page():
 	stored_dialogue.insert(dialogue_page + 1, "0100;")
 	change_page(1)
+	change_property(stored_dialogue)
 	
 	remove_button.disabled = (stored_dialogue.size() <= 1)
 
