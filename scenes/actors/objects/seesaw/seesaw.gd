@@ -102,7 +102,7 @@ func _physics_process(delta):
 	# calculate delta_rotation based on all weights on the seesaw
 	var weight_distribution := 0
 	for _body in current_weights:
-		if "velocity" in _body and _body.velocity.y < 0: return
+		if "velocity" in _body and _body.velocity.y < -1: return
 		
 		var bottom_pos = _body.bottom_pos # all bodies in the array have this property
 		var relative_position_x : float = (bottom_pos.global_position.x - body.global_position.x)
